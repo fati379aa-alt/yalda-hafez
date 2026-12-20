@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فال حافظِ یلدایی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --watermelon-red: #E63946;
+      --watermelon-dark: #C1121F;
+      --forest-green: #1D6F42;
+      --forest-light: #2D935A;
+      --bright-cream: #FFF8E7;
+      --warm-yellow: #FFB703;
+      --ink-black: #1E1E1E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--forest-green);
+      background-image:
+        radial-gradient(rgba(255, 248, 231, 0.14) 2px, transparent 2px),
+        radial-gradient(rgba(30, 30, 30, 0.18) 2px, transparent 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--ink-black);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-comic {
+      font-family: 'Lalezar', cursive;
+      letter-spacing: 0.3px;
+    }
+
+    .comic-card {
+      background-color: var(--bright-cream);
+      border: 3px solid var(--ink-black);
+      box-shadow: 5px 5px 0 var(--ink-black);
+      border-radius: 22px;
+    }
+
+    .comic-card-lg {
+      background-color: var(--bright-cream);
+      border: 4px solid var(--ink-black);
+      box-shadow: 8px 8px 0 var(--ink-black);
+      border-radius: 26px;
+    }
+
+    .comic-input {
+      background-color: #FFFFFF;
+      border: 3px solid var(--ink-black);
+      box-shadow: 4px 4px 0 var(--ink-black);
+      border-radius: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .comic-input:focus {
+      outline: none;
+      background-color: #FFFBEB;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink-black);
+    }
+
+    .comic-btn {
+      border: 3px solid var(--ink-black);
+      box-shadow: 5px 5px 0 var(--ink-black);
+      border-radius: 18px;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .comic-btn:hover {
+      transform: translate(-2px, -2px) rotate(-0.8deg);
+      box-shadow: 7px 7px 0 var(--ink-black);
+    }
+
+    .comic-btn:active {
+      transform: translate(4px, 4px) rotate(0deg);
+      box-shadow: 1px 1px 0 var(--ink-black);
+    }
+
+    .btn-red {
+      background-color: var(--watermelon-red);
+      color: var(--bright-cream);
+    }
+
+    .btn-yellow {
+      background-color: var(--warm-yellow);
+      color: var(--ink-black);
+    }
+
+    .btn-green {
+      background-color: var(--forest-light);
+      color: var(--bright-cream);
+    }
+
+    .comic-badge {
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 3px 3px 0 var(--ink-black);
+      border-radius: 999px;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-emoji {
+      position: absolute;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      opacity: 0.28;
+      filter: drop-shadow(2px 2px 0 rgba(30, 30, 30, 0.6));
+      animation: floatDrift linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes floatDrift {
+      0% { transform: translateY(110vh) rotate(0deg) scale(0.9); }
+      50% { transform: translateY(45vh) rotate(180deg) scale(1.1); }
+      100% { transform: translateY(-20vh) rotate(360deg) scale(0.9); }
+    }
+
+    @keyframes popInBounce {
+      0% { opacity: 0; transform: scale(0.65) rotate(-4deg); }
+      60% { opacity: 1; transform: scale(1.05) rotate(1.5deg); }
+      85% { transform: scale(0.98) rotate(-0.8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .animate-pop {
+      animation: popInBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes evilShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-6px, 2px) rotate(-2deg); }
+      30% { transform: translate(6px, -2px) rotate(2deg); }
+      45% { transform: translate(-5px, -3px) rotate(-1.5deg); }
+      60% { transform: translate(5px, 3px) rotate(1.5deg); }
+      75% { transform: translate(-3px, 1px) rotate(-1deg); }
+      90% { transform: translate(3px, -1px) rotate(1deg); }
+    }
+
+    .animate-shake {
+      animation: evilShake 0.45s ease-in-out 2;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      left: 0;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 50;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .poem-box {
+      background-color: #FFFDF7;
+      border: 3px dashed var(--watermelon-red);
+      border-radius: 18px;
+      position: relative;
+    }
+
+    .watermelon-stripe {
+      height: 14px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--watermelon-red),
+        var(--watermelon-red) 14px,
+        var(--warm-yellow) 14px,
+        var(--warm-yellow) 22px,
+        var(--forest-light) 22px,
+        var(--forest-light) 36px
+      );
+      border-bottom: 3px solid var(--ink-black);
+    }
+
+    @keyframes pulseLaugh {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.18) rotate(3deg); }
+    }
+
+    .laughing-badge {
+      animation: pulseLaugh 0.25s infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between px-4 py-6 sm:py-10">
+
+  <div id="floatingBg" class="floating-bg" aria-hidden="true"></div>
+
+  <div class="fixed top-4 left-4 z-40">
+    <button
+      id="soundToggleBtn"
+      type="button"
+      class="comic-btn btn-yellow px-3.5 py-2 flex items-center gap-2 text-sm font-extrabold"
+      aria-label="قطع یا وصل صدا"
+      title="قطع/وصل صدا"
+    >
+      <span id="soundIcon" class="text-lg">🔊</span>
+      <span id="soundLabel" class="hidden sm:inline">صدا بازه!</span>
+    </button>
+  </div>
+
+  <main class="relative z-10 w-full max-w-lg my-auto flex flex-col items-center">
+
+    <div class="mb-4 text-center transform -rotate-1">
+      <span class="comic-badge inline-flex items-center gap-2 bg-[#FFB703] px-4 py-1.5 text-sm sm:text-base font-black text-[#1E1E1E]">
+        <span>😈</span>
+        <span>فال شب یلدا ۱۴۰۵</span>
+        <span>🍉</span>
+      </span>
+    </div>
+
+    <section id="introCard" class="comic-card-lg w-full overflow-hidden transition-all duration-300">
+      <div class="watermelon-stripe"></div>
+
+      <div class="p-6 sm:p-8 text-center">
+        <div class="flex justify-center items-center gap-3 mb-3 text-5xl sm:text-6xl select-none">
+          <span class="transform -rotate-12 inline-block drop-shadow-[3px_3px_0_#1E1E1E]">📜</span>
+          <span class="transform scale-110 inline-block drop-shadow-[3px_3px_0_#1E1E1E]">🍉</span>
+          <span class="transform rotate-12 inline-block drop-shadow-[3px_3px_0_#1E1E1E]">🕯️</span>
+        </div>
+
+        <h1 class="font-comic text-4xl sm:text-5xl text-[#E63946] drop-shadow-[2px_2px_0_#1E1E1E] leading-tight mb-3">
+          فال حافظِ یلدایی
+        </h1>
+
+        <p class="text-sm sm:text-base font-semibold text-[#1E1E1E]/85 leading-relaxed mb-6">
+          یه نیت از ته دل بکن، اسمت رو بنویس و ببین حافظ امشب برات چی آورده! 🕯️🍉
+        </p>
+
+        <div class="mb-5 text-right">
+          <label for="userNameInput" class="block font-extrabold text-sm mb-2 mr-1 text-[#1E1E1E]">
+            اسمت چیه که حافظ صدات بزنه؟ 👇
+          </label>
+          <input
+            id="userNameInput"
+            type="text"
+            maxlength="30"
+            placeholder="اسمت رو اینجا بنویس..."
+            class="comic-input w-full px-4 py-3.5 text-base sm:text-lg font-bold text-[#1E1E1E] placeholder:text-gray-400"
+            autocomplete="off"
+          />
+          <p id="nameHint" class="text-xs font-bold text-[#E63946] mt-2 mr-1 hidden">
+            اگه اسمت رو ننویسی هم اشکالی نداره، بهت می‌گیم «رفیق»! 😎
+          </p>
+        </div>
+
+        <button
+          id="getFortuneBtn"
+          type="button"
+          class="comic-btn btn-red w-full py-4 px-6 font-comic text-2xl sm:text-3xl tracking-wide flex items-center justify-center gap-2"
+        >
+          <span>نیت کن و فال بگیر!</span>
+          <span>🍉</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="fortuneCard" class="comic-card-lg w-full overflow-hidden hidden">
+      <div class="watermelon-stripe"></div>
+
+      <div class="p-5 sm:p-7">
+        <div class="flex items-center justify-end mb-4">
+          <span
+            id="laughIndicator"
+            class="comic-badge bg-[#FFB703] text-[#1E1E1E] px-3 py-1 text-xs sm:text-sm font-black"
+          >
+            هاهاهاها! 😈🤣
+          </span>
+        </div>
+
+        <div class="text-center mb-4">
+          <h2 class="font-comic text-3xl sm:text-4xl text-[#E63946] drop-shadow-[2px_2px_0_#1E1E1E]">
+            <span id="fortuneUserName">رفیق</span> جان!
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-[#1E1E1E]/75 mt-1">
+            غزل واقعیِ حافظ به نیت تو:
+          </p>
+        </div>
+
+        <div class="poem-box p-4 sm:p-5 mb-5 text-center">
+          <div class="text-2xl mb-1 select-none" id="fortuneEmoji">🍉</div>
+          <p
+            id="fortunePoem"
+            class="font-comic text-xl sm:text-2xl text-[#1E1E1E] leading-relaxed whitespace-pre-line"
+          ></p>
+        </div>
+
+        <div class="comic-card bg-[#FFF1C1] p-4 sm:p-5 mb-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xl">🔮</span>
+            <h3 class="font-comic text-xl text-[#1D6F42]">تعبیر:</h3>
+          </div>
+          <p
+            id="fortuneMeaning"
+            class="text-sm sm:text-base font-bold text-[#1E1E1E] leading-7"
+          ></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="retryFortuneBtn"
+            type="button"
+            class="comic-btn btn-red flex-1 py-3.5 px-4 font-comic text-xl sm:text-2xl flex items-center justify-center gap-2"
+          >
+            <span>یه فال دیگه بگیر!</span>
+            <span>😈</span>
+          </button>
+
+          <button
+            id="changeNameBtn"
+            type="button"
+            class="comic-btn btn-green sm:w-auto py-3.5 px-4 font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5"
+          >
+            <span>✏️</span>
+            <span>اسم دیگه</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 mt-8 text-center">
+    <div class="comic-badge inline-block bg-[#FFF8E7] px-5 py-2 text-xs sm:text-sm font-extrabold text-[#1E1E1E]">
+      ساخته شده با کلی خنده برای شب یلدا 🍉
+    </div>
+  </footer>
+
+  <script>
+    const FORTUNES = [
+      {
+        emoji: "🎥🎙️",
+        poem: "الا یا ایها الساقی ادر کاسا و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها",
+        meaning: (name) =>
+          `${name}، اولش با کلاس گفتی رکورد بزنیم، الان کابلِ صدا گره خورده و لنز دوربین درپوش داره!`
+      },
+      {
+        emoji: "💾🔥",
+        poem: "در اندرون من خسته دل ندانم کیست\nکه من خموشم و او در فغان و در غوغاست",
+        meaning: (name) =>
+          `${name}، بیرون مثل جدولِ تمیزی ساکتی ولی تو دلِ پایگاه داده‌ات یه DELETE بدون WHERE داره داد می‌زنه!`
+      },
+      {
+        emoji: "🐫📐",
+        poem: "یوسف گمگشته باز آید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور",
+        meaning: (name) =>
+          `${name}، اون خطِ گم‌شده‌ی اتوکد که SNAP نمی‌گرفت بالاخره برمی‌گرده!`
+      },
+      {
+        emoji: "🎨😵",
+        poem: "رسیدی گر به منزل شکر ایزد دار و خوش می‌دار\nکه در راه طلب رنج فراوان و خطر دارد",
+        meaning: (name) =>
+          `${name}، کلِ ریکوردها تو یه ستونِ بی‌سروته جمع شدن و هیچ‌کدومشون به‌هم ربط ندارن!`
+      },
+      {
+        emoji: "💡✨",
+        poem: "دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند",
+        meaning: (name) =>
+          `${name}، نورپردازیِ صحنه رو چنان دراماتیک چیدی که انگار فرشته‌ها اومدن سافت‌باکس ببندن!`
+      },
+      {
+        emoji: "🖼️🎭",
+        poem: "شب تاریک و بیم موج و گردابی چنین هایل\nکجا دانند حال ما سبکباران ساحل‌ها",
+        meaning: (name) =>
+          `${name}، سر تاریخ هنر معاصر با ملیحه وسطِ غرق شدن تو جزوه‌ها، فقط بگو «دیالوگِ فرم با فضای خالی»!`
+      },
+      {
+        emoji: "🧭💾",
+        poem: "صلاح کار کجا و من خراب کجا\nببین تفاوت ره از کجاست تا به کجا",
+        meaning: (name) =>
+          `${name}، کلیدِ اصلیِ جدول با منطقِ تو قهر کرده و اصلاً معلوم نیست کدوم ریکورد کجاست!`
+      },
+      {
+        emoji: "🧊💸",
+        poem: "اگر آن ترک شیرازی به دست آرد دل ما را\nبه خال هندویش بخشم سمرقند و بخارا را",
+        meaning: (name) =>
+          `${name}، تو اتوکد کلِ شهر رو اکسترود کردی و با دست‌ودلبازی بخشیدی، ولی رندرِ سه‌بعدی‌ات هنوز رو ۹۹ درصد مونده!`
+      },
+      {
+        emoji: "🕯️🎨",
+        poem: "نفس باد صبا مشک فشان خواهد شد\nعالم پیر دگرباره جوان خواهد شد",
+        meaning: (name) =>
+          `${name}، بادِ هنر معاصر با ملیحه دوباره می‌وزه و تابلوهای خاک‌خورده رو زنده می‌کنه!`
+      },
+      {
+        emoji: "🎯🍉",
+        poem: "سحر بلبل حکایت با صبا کرد\nکه عشق روی گل با ما چه‌ها کرد",
+        meaning: (name) =>
+          `${name}، گریدِ سایت و تایپوگرافی‌ات بلایی سرِ چشمِ کاربر آورده که بلبل هم رفت پیش باد شکایت کرد!`
+      }
+    ];
+
+    const introCard = document.getElementById("introCard");
+    const fortuneCard = document.getElementById("fortuneCard");
+    const userNameInput = document.getElementById("userNameInput");
+    const nameHint = document.getElementById("nameHint");
+    const getFortuneBtn = document.getElementById("getFortuneBtn");
+    const retryFortuneBtn = document.getElementById("retryFortuneBtn");
+    const changeNameBtn = document.getElementById("changeNameBtn");
+
+    const fortuneUserName = document.getElementById("fortuneUserName");
+    const fortuneEmoji = document.getElementById("fortuneEmoji");
+    const fortunePoem = document.getElementById("fortunePoem");
+    const fortuneMeaning = document.getElementById("fortuneMeaning");
+    const laughIndicator = document.getElementById("laughIndicator");
+
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
+    let isMuted = false;
+    let lastFortuneIndex = -1;
+    let audioCtx = null;
+
+    function initFloatingEmojis() {
+      const container = document.getElementById("floatingBg");
+      const emojis = ["🍉", "🍎", "🕯️", "🤣", "😈", "📜", "🍉", "✨"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("span");
+        el.className = "float-emoji";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.animationDuration = `${10 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 18}s`;
+        container.appendChild(el);
+      }
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playEvilCartoonLaugh() {
+      if (isMuted) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const delay = ctx.createDelay();
+        delay.delayTime.value = 0.16;
+
+        const feedback = ctx.createGain();
+        feedback.gain.value = 0.32;
+
+        const echoFilter = ctx.createBiquadFilter();
+        echoFilter.type = "lowpass";
+        echoFilter.frequency.value = 1800;
+
+        delay.connect(feedback);
+        feedback.connect(echoFilter);
+        echoFilter.connect(delay);
+        delay.connect(ctx.destination);
+
+        const bursts = [
+          { startFreq: 210, peakFreq: 420, endFreq: 165, offset: 0.00, dur: 0.18, vol: 0.16 },
+          { startFreq: 310, peakFreq: 560, endFreq: 220, offset: 0.21, dur: 0.19, vol: 0.22 },
+          { startFreq: 290, peakFreq: 510, endFreq: 200, offset: 0.43, dur: 0.18, vol: 0.21 },
+          { startFreq: 265, peakFreq: 460, endFreq: 185, offset: 0.64, dur: 0.17, vol: 0.19 },
+          { startFreq: 235, peakFreq: 400, endFreq: 160, offset: 0.84, dur: 0.16, vol: 0.17 },
+          { startFreq: 205, peakFreq: 340, endFreq: 110, offset: 1.03, dur: 0.30, vol: 0.15 }
+        ];
+
+        bursts.forEach((b) => {
+          const t = now + b.offset;
+
+          const osc1 = ctx.createOscillator();
+          osc1.type = "sawtooth";
+          osc1.frequency.setValueAtTime(b.startFreq, t);
+          osc1.frequency.exponentialRampToValueAtTime(b.peakFreq, t + b.dur * 0.35);
+          osc1.frequency.exponentialRampToValueAtTime(b.endFreq, t + b.dur);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(b.startFreq * 0.5, t);
+          osc2.frequency.exponentialRampToValueAtTime(b.peakFreq * 0.5, t + b.dur * 0.35);
+          osc2.frequency.exponentialRampToValueAtTime(b.endFreq * 0.5, t + b.dur);
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.Q.value = 2.4;
+          filter.frequency.setValueAtTime(750, t);
+          filter.frequency.exponentialRampToValueAtTime(1450, t + b.dur * 0.4);
+          filter.frequency.exponentialRampToValueAtTime(600, t + b.dur);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(b.vol, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + b.dur);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          gain.connect(delay);
+
+          osc1.start(t);
+          osc2.start(t);
+          osc1.stop(t + b.dur + 0.05);
+          osc2.stop(t + b.dur + 0.05);
+        });
+
+        laughIndicator.classList.add("laughing-badge");
+        setTimeout(() => laughIndicator.classList.remove("laughing-badge"), 1500);
+      } catch (err) {
+        console.warn("خطا در پخش صدای خنده:", err);
+      }
+    }
+
+    function launchEmojiConfetti() {
+      const emojis = ["🍉", "🍎", "🤣", "😈", "🎉", "🕯️", "✨", "😂"];
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.42;
+
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        piece.style.fontSize = `${1.4 + Math.random() * 1.4}rem`;
+        document.body.appendChild(piece);
+
+        const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.4;
+        const speed = 140 + Math.random() * 260;
+        const targetX = originX + Math.cos(angle) * speed;
+        const targetY = originY + Math.sin(angle) * speed - 60;
+        const spin = (Math.random() - 0.5) * 720;
+
+        piece.animate(
+          [
+            { transform: `translate(${originX}px, ${originY}px) scale(0.3) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${targetX}px, ${targetY}px) scale(1.2) rotate(${spin * 0.6}deg)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(${targetX + (Math.random() - 0.5) * 60}px, ${targetY + 260}px) scale(0.7) rotate(${spin}deg)`, opacity: 0 }
+          ],
+          { duration: 1100 + Math.random() * 550, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        ).onfinish = () => piece.remove();
+      }
+    }
+
+    function pickRandomFortune() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * FORTUNES.length);
+      } while (index === lastFortuneIndex && FORTUNES.length > 1);
+      lastFortuneIndex = index;
+      return FORTUNES[index];
+    }
+
+    function showFortune() {
+      const rawName = userNameInput.value.trim();
+      const userName = rawName.length > 0 ? rawName : "رفیق";
+      nameHint.classList.toggle("hidden", rawName.length > 0);
+
+      const fortune = pickRandomFortune();
+      fortuneUserName.textContent = userName;
+      fortuneEmoji.textContent = fortune.emoji;
+      fortunePoem.textContent = fortune.poem;
+      fortuneMeaning.textContent = fortune.meaning(userName);
+
+      introCard.classList.add("hidden");
+      fortuneCard.classList.remove("hidden");
+      fortuneCard.classList.remove("animate-pop", "animate-shake");
+      void fortuneCard.offsetWidth;
+      fortuneCard.classList.add("animate-pop");
+
+      playEvilCartoonLaugh();
+      launchEmojiConfetti();
+
+      setTimeout(() => fortuneCard.classList.add("animate-shake"), 450);
+    }
+
+    getFortuneBtn.addEventListener("click", showFortune);
+    retryFortuneBtn.addEventListener("click", showFortune);
+
+    changeNameBtn.addEventListener("click", () => {
+      fortuneCard.classList.add("hidden");
+      introCard.classList.remove("hidden");
+      introCard.classList.remove("animate-pop");
+      void introCard.offsetWidth;
+      introCard.classList.add("animate-pop");
+      userNameInput.focus();
+    });
+
+    userNameInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        showFortune();
+      }
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      if (isMuted) {
+        soundIcon.textContent = "🔇";
+        soundLabel.textContent = "صدا بسته!";
+        soundToggleBtn.classList.remove("btn-yellow");
+        soundToggleBtn.classList.add("bg-[#FFF8E7]");
+      } else {
+        soundIcon.textContent = "🔊";
+        soundLabel.textContent = "صدا بازه!";
+        soundToggleBtn.classList.add("btn-yellow");
+        soundToggleBtn.classList.remove("bg-[#FFF8E7]");
+        ensureAudioContext();
+      }
+    });
+
+    initFloatingEmojis();
+  </script>
+</body>
+</html>
